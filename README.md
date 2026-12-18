@@ -38,8 +38,9 @@ The processed datasets in `data/*.json` are committed, so a build works offline.
 
 1. Set your production origin. It's used for canonical URLs, Open Graph tags and the sitemap:
    `SITE_URL=https://your-domain.com npm run build` (or edit `site.config.mjs`).
-2. Upload `dist/` to any static host (Netlify, Cloudflare Pages, Vercel, S3, GitHub Pages). Pages are `folder/index.html`, so clean URLs work everywhere.
-3. `dist/_headers` sets security headers (Content-Security-Policy, HSTS and others) and long-lived caching for hashed assets. Netlify and Cloudflare Pages read it automatically. Other hosts ignore it, so copy the same headers into their settings if they let you set headers. `npm run serve` sends these headers too, so you can check the site works with them before you deploy.
+2. Upload `dist/` to any static host (Cloudflare Workers, Cloudflare Pages, Netlify, Vercel, S3, GitHub Pages). Pages are `folder/index.html`, so clean URLs work everywhere.
+   - **Cloudflare Workers**: `wrangler.jsonc` is preconfigured for Workers Static Assets. Connect this repository in the Cloudflare dashboard under **Workers & Pages → Create application → GitHub** with build command `npm run build` and deploy command `npx wrangler deploy` (or run `npm run deploy` locally). Set `SITE_URL` as a build environment variable to match your Workers/custom domain.
+3. `dist/_headers` sets security headers (Content-Security-Policy, HSTS and others) and long-lived caching for hashed assets. Cloudflare Workers, Cloudflare Pages, and Netlify read it automatically. Other hosts ignore it, so copy the same headers into their settings if they let you set headers. `npm run serve` sends these headers too, so you can check the site works with them before you deploy.
 4. Submit `/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
 ## Refreshing the data
